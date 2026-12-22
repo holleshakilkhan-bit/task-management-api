@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Task Management API — Shakil Khan</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#0b0b10;color:#f5ead2;padding:20px}.wrap{max-width:760px;margin:auto}.gold{color:#e8c476}.card{background:#17171f;border:1px solid #333;border-radius:16px;padding:18px;margin:14px 0}input,select,button{width:100%;padding:13px;margin:6px 0;border-radius:10px;border:1px solid #444;background:#101016;color:#fff;font-size:16px}button{background:linear-gradient(135deg,#e8c476,#b8860b);color:#111;font-weight:700;border:0;cursor:pointer}.task{display:flex;gap:10px;align-items:center;background:#101016;padding:12px;border-radius:10px;margin:8px 0}.task span{flex:1}.done{text-decoration:line-through;opacity:.6}.small{width:auto;padding:8px 12px}code{background:#000;padding:2px 6px;border-radius:6px;color:#9fe8a9}pre{overflow:auto;background:#000;padding:12px;border-radius:10px}a{color:#e8c476}</style></head>
+<body><div class="wrap"><h1>✅ Task Management <span class="gold">API</span></h1>
+<p>Shakil Khan · ShakilKhan11265 — Node.js + Express + JWT Auth</p>
+<div class="card"><b>Demo (browser-এই চলে, আসল API না)</b>
+<input id="title" placeholder="Task লেখো… যেমন: Learn Express">
+<select id="pri"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option></select>
+<button onclick="add()">➕ Task যোগ করো</button><div id="list"></div></div>
+<div class="card"><b>আসল API endpoints</b><pre>POST /api/auth/register
+POST /api/auth/login
+GET  /api/tasks
+POST /api/tasks
+PATCH /api/tasks/:id
+DELETE /api/tasks/:id</pre>
+<p>চালাতে: <code>npm install</code> → <code>npm start</code> → <code>localhost:3000</code><br>Test: <code>npm test</code> — 15/15 pass ✅</p>
+<p><a href="https://wa.me/8801748444840">WhatsApp 01748444840</a> · <a href="https://smartlekha-ai.vercel.app">SmartLekha AI</a></p></div></div>
+<script>
+let tasks=JSON.parse(localStorage.getItem('tma-demo')||'[]');
+function save(){localStorage.setItem('tma-demo',JSON.stringify(tasks));render()}
+function render(){document.getElementById('list').innerHTML=tasks.map((t,i)=>'<div class="task"><span class="'+(t.done?'done':'')+'">'+t.title+' <small>('+t.pri+')</small></span><button class="small" onclick="toggle('+i+')">'+(t.done?'↩':'✔')+'</button><button class="small" onclick="del('+i+')">🗑</button></div>').join('')||'<p>কোনো task নেই</p>'}
+function add(){const v=document.getElementById('title').value.trim();if(!v)return;tasks.push({title:v,pri:document.getElementById('pri').value,done:false});document.getElementById('title').value='';save()}
+function toggle(i){tasks[i].done=!tasks[i].done;save()}function del(i){tasks.splice(i,1);save()}render();
+</script></body></html>
